@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,500;1,700;1,800;1,900&display=swap');
+
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url('https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDdpNTQ3Z2lpNnl5Z2xvb2FnNWZrcmhxdDVzeGdlcmZncWFoZm5ocCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/t4DcI9P3dNVoA/giphy.gif') no-repeat center center fixed; 
+    background-size: cover;
+}
+
+.lista {
+    position: relative;
+    padding: 20px;
+
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 255, 11, 0.2);
+    width: 400px;
+    z-index: 10;
+}
+
+.lista h2 {
+    color: #24ff0b; 
+    font-weight: 600; 
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(36, 255, 11, 0.5);
+    padding-bottom: 5px;
+}
+
+.lista ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.lista .item-modal {
+    position: relative;
+    margin: 8px 0;
+    border-left: 4px solid #24ff0b;
+    cursor: pointer;
+    overflow: hidden; 
+    transition: left 0.3s;
+}
+
+.lista .item-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #24ff0b; 
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0; 
+}
+
+.lista .item-modal span {
+    position: relative; 
+    display: block;
+    padding: 10px 15px;
+    color: #ffffff;
+    font-weight: 400;
+    z-index: 1; 
+    transition: color 0.5s, padding-left 0.3s;
+}
+
+.lista .item-modal:hover::before {
+    transform: scaleX(1); 
+}
+
+.lista .item-modal:hover {
+    left: 5px;
+    border-color: #3eff24;
+}
+
+.lista .item-modal:hover span {
+    color: #1a1a1a;
+}
+
+
+
+.modal-contenedor {
+    display: none !important; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenedor.mostrar-modal {
+    display: flex !important;
+}
+
+.modal-contenido {
+    /* **NUEVO: Fondo Animado del Gifer (para el modal)** */
+    background: url('https://i.gifer.com/9lfK.gif') no-repeat center center;
+    background-size: cover; /* Asegura que el GIF cubra el contenido del modal */
+    
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(36, 255, 11, 0.5);
+    position: relative;
+    display: flex;
+    flex-direction: column; 
+    z-index: 1001;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-contenido h3 {
+    color: #24ff0b;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(36, 255, 11, 0.5);
+    padding-bottom: 5px;
+}
+
+.modal-contenido p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+    color: #ccc;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-cerrar:hover {
+    color: #24ff0b;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}

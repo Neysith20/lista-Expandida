@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Lista con Modal</title>
+</head>
+<body>
+    <div class="lista">
+        <h2>Lista con Modal 🚀</h2>
+        <ul>
+            <li class="item-modal" data-id="1">
+                <span>Desarrollar una lista</span>
+            </li>
+            <li class="item-modal" data-id="2">
+                <span>Carrera Tecnologías de la Información</span>
+            </li>
+            <li class="item-modal" data-id="3">
+                <span>
+                    Universidad Técnica de Manabí
+                </span>
+            </li>
+            <li class="item-modal" data-id="4">
+                <span>
+                    Facultad de Ciencias Informáticas
+                </span>
+            </li>
+        </ul>
+    </div>
+    
+    <div id="modal-contenedor" class="modal-contenedor">
+        <div class="modal-contenido">
+            <button class="modal-cerrar">&times;</button>
+            <h3 id="modal-titulo"></h3>
+            <p id="modal-cuerpo"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
